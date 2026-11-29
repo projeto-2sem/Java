@@ -1,4 +1,4 @@
-package school.sptech;
+package school.sptech.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -200,7 +200,6 @@ public class Jira {
                         + status + " - " + response.body()
         );
     }
-
 
     private String buscarPrioridadeId(String priorityName)
             throws IOException, InterruptedException {
