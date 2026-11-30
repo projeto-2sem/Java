@@ -118,7 +118,7 @@ public class Main {
             alertaService.processarAlertasJiraEBanco(alertas, servidores, metodo);
         }
 
-        String nomeArquivo = "relatorio-sentry.pdf";
+        String nomeArquivo = "relatorio-alertas.pdf";
 
         GeradorHtml geradorHtml = new GeradorHtml();
         String html = geradorHtml.gerarHtmlRelatorio(alertas);
@@ -130,8 +130,9 @@ public class Main {
 
         if (arquivo.exists()) {
             S3Client s3Relatorio = new S3Provider().getS3Client();
+            Integer empresaId = servidores.get(0).getEmpresaId();
             try {
-                dataLakeService.fazerUpload(s3Relatorio, "relatorios/", arquivo);
+                dataLakeService.fazerUpload(s3Relatorio, "relatorios/"+empresaId+"/", arquivo);
             } finally {
                 s3Relatorio.close();
             }
