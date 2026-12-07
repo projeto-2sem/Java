@@ -70,12 +70,13 @@ public class AlertaService {
                         .replace("[ALERTA] ", "");
 
                 String componente = normalizarComponente(componenteBruto);
-                String hostname = partes[1].split(" no servidor ")[1].split(" \\(MAC:")[0];
 
-                Integer idServidor = buscarIdServidorPorHostname(servidores, hostname);
+                String mac = partes[1].split("\\(MAC: ")[1].replace(")", "").trim();
+
+                Integer idServidor = buscarIdServidorPorMac(servidores, mac);
 
                 if (idServidor == null) {
-                    System.out.println("[ERRO] Servidor não encontrado no banco: " + hostname);
+                    System.out.println("[ERRO] Servidor não encontrado no banco pelo MAC: " + mac);
                     continue;
                 }
 
@@ -113,6 +114,11 @@ public class AlertaService {
                 "VALUES (?, ?, ?, ?, ?, ?)";
 
         try {
+            System.out.println("[DEBUG BANCO] " +
+                    jdbcTemplate.queryForMap(
+                            "SELECT DATABASE() AS banco, @@hostname AS servidor, @@port AS porta"
+                    ));
+
             jdbcTemplate.update(
                     sql,
                     idServidor,
@@ -143,9 +149,9 @@ public class AlertaService {
         return componente;
     }
 
-    private Integer buscarIdServidorPorHostname(List<Servidor> servidores, String hostname) {
+    private Integer buscarIdServidorPorMac(List<Servidor> servidores, String mac) {
         for (Servidor s : servidores) {
-            if (s.getHostname().equals(hostname)) {
+            if (s.getMac().equalsIgnoreCase(mac)) {
                 return s.getIdServidor();
             }
         }

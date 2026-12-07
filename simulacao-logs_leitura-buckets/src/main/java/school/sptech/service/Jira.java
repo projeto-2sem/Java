@@ -204,6 +204,9 @@ public class Jira {
     private String buscarPrioridadeId(String priorityName)
             throws IOException, InterruptedException {
 
+        System.out.println("[DEBUG] Authorization começa com Basic: " + authHeader.startsWith("Basic "));
+        System.out.println("[DEBUG] Tamanho da autenticação: " + authHeader.length());
+
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(baseUrl + "/rest/api/3/priority"))
                 .timeout(Duration.ofSeconds(60))

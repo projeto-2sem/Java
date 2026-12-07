@@ -41,7 +41,7 @@ public class AnalisadorMedicaoService {
                 "ON sm.servidorId = s.idServidor " +
                 "JOIN tipo_medicao tm " +
                 "ON tm.idTipoMedicao = sm.tipoMedicaoId " +
-                "WHERE s.hostname = ? AND s.mac = ? " +
+                "WHERE s.mac = ? " +
                 "AND sm.ativo = 1";
 
         JsonNode registros = raiz.isArray()
@@ -60,7 +60,6 @@ public class AnalisadorMedicaoService {
             List<Medicao> medicoesAtivas = jdbcTemplate.query(
                     sql,
                     new BeanPropertyRowMapper<>(Medicao.class),
-                    hostname,
                     mac
             );
 
