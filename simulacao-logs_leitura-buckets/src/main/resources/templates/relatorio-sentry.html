@@ -8,85 +8,109 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            margin: 40px;
-            color: #172033;
+            margin: 30px;
+            color: #ffffff;
             background-color: #0B1624;
         }
 
         h1 {
             color: #2F81F7;
+            margin-bottom: 6px;
         }
 
-        h2, p {
-            color: #fff;
+        h2 {
+            color: #ffffff;
+            margin-top: 24px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #cbd5e1;
+            margin: 4px 0;
         }
 
         .cabecalho {
             padding-bottom: 15px;
-            margin-bottom: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #334155;
+            text-align: center;
+        }
+
+        .meta-filtro {
+            font-size: 13px;
+            color: #94a3b8;
         }
 
         .indicadores {
-            width: 60%;
-            margin-bottom: 30px;
+            width: 100%;
+            margin-bottom: 24px;
             border-collapse: separate;
-            border-spacing: 15px 0;
+            border-spacing: 10px 0;
         }
 
         .card {
-            width: 33%;
-            padding: 5px;
-            border: 1px solid #ccc;
+            width: 25%;
+            padding: 12px;
+            border: 1px solid #334155;
             border-radius: 8px;
             background-color: #111c30;
+            vertical-align: top;
         }
 
         .card h2 {
-            font-size: 14px;
+            font-size: 13px;
+            margin: 0 0 8px 0;
+            color: #94a3b8;
         }
 
         .card p {
-            font-size: 25px;
+            font-size: 22px;
             font-weight: bold;
+            color: #ffffff;
+            margin: 0;
         }
 
         .critico {
-            color: red;
+            color: #ef4444;
         }
 
         .atencao {
-            color: yellow;
+            color: #facc15;
         }
 
-        table {
+        .resumo-extra {
             width: 100%;
-            margin-top: 20px;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+
+        table.tabela-alertas {
+            width: 100%;
+            margin-top: 12px;
+            border-collapse: collapse;
         }
 
         th, td {
-            border: 1px solid #ccc;
-            padding: 12px;
+            border: 1px solid #334155;
+            padding: 10px;
             text-align: left;
+            font-size: 13px;
         }
 
         th {
-            background-color: #0B1624;
-            color: white;
+            background-color: #0f172a;
+            color: #ffffff;
         }
 
         td {
-            color: white;
+            color: #e2e8f0;
             background-color: #111c30;
         }
 
         .rodape {
-            margin-top: 40px;
+            margin-top: 32px;
             font-size: 12px;
-            color: #777;
+            color: #94a3b8;
         }
     </style>
 </head>
@@ -96,6 +120,12 @@
 <div class="cabecalho">
     <h1>Relatório de Monitoramento Sentry</h1>
     <p>Data de geração: <span th:text="${dataGeracao}"></span></p>
+    <p class="meta-filtro">
+        Período: <strong th:text="${periodo}"></strong> |
+        Ano: <strong th:text="${ano}"></strong> |
+        Servidores afetados: <strong th:text="${totalServidores}"></strong> |
+        Métrica predominante: <strong th:text="${metricaPredominante}"></strong> (<span th:text="${quantidadeMetrica}"></span>)
+    </p>
 </div>
 
 <h2>Resumo dos alertas</h2>
@@ -116,12 +146,17 @@
             <h2>Alertas de atenção</h2>
             <p class="atencao" th:text="${alertasAtencao}"></p>
         </td>
+
+        <td class="card">
+            <h2>Servidores afetados</h2>
+            <p th:text="${totalServidores}"></p>
+        </td>
     </tr>
 </table>
 
 <h2>Alertas emitidos:</h2>
 
-<table>
+<table class="tabela-alertas">
     <thead>
     <tr>
         <th>Alertas</th>
@@ -131,6 +166,9 @@
     <tbody>
     <tr th:each="alerta : ${alertas}">
         <td th:text="${alerta}"></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(alertas)}">
+        <td>Nenhum alerta encontrado para o filtro selecionado.</td>
     </tr>
     </tbody>
 </table>

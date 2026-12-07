@@ -18,6 +18,10 @@ public class ImportarIncidentesJira {
         String email = System.getenv("JIRA_EMAIL");
         String token = System.getenv("JIRA_TOKEN");
 
+        System.out.println(url);
+        System.out.println(email);
+        System.out.println(token);
+
         if (url == null || email == null || token == null) {
             System.out.println("[ERRO] Configure as variáveis do Jira.");
             return;

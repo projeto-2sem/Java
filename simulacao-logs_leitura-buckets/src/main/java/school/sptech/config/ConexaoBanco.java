@@ -12,9 +12,9 @@ public class ConexaoBanco {
 
     public ConexaoBanco() {
         BasicDataSource fonteDadosBasica = new BasicDataSource();
-        fonteDadosBasica.setUrl("jdbc:mysql://localhost:3306/sentry");
+        fonteDadosBasica.setUrl("jdbc:mysql://67.202.60.21:3306/sentry");
         fonteDadosBasica.setUsername("root");
-        fonteDadosBasica.setPassword("Guiguinina09@");
+        fonteDadosBasica.setPassword("urubu100");
 
         this.fonteDados = fonteDadosBasica;
         this.jdbcTemplate = new JdbcTemplate(fonteDados);
