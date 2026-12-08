@@ -1,11 +1,15 @@
 package school.sptech.relatorio;
 
 import com.sun.net.httpserver.HttpServer;
+
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -15,6 +19,38 @@ public class ServidorRelatorio {
 
     public static void main(String[] args) throws IOException {
         HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
+
+        server.createContext("/servidores/script", exchange -> {
+            exchange.getResponseHeaders().add("Access-Control-Allow-Origin", "*");
+            exchange.getResponseHeaders().add("Access-Control-Allow-Methods", "POST, OPTIONS");
+            exchange.getResponseHeaders().add("Access-Control-Allow-Headers", "Content-Type");
+
+            if ("OPTIONS".equalsIgnoreCase(exchange.getRequestMethod())) {
+                exchange.sendResponseHeaders(204, -1);
+                return;
+            }
+
+            if ("POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+                try {
+
+                    byte[] arquivo = Files.readAllBytes(Paths.get("molde_server.py"));
+
+                    exchange.getResponseHeaders().add("Content-Type", "application/py");
+                    exchange.getResponseHeaders().add("Content-Disposition", "attachment; filename=\"molde_server.py\"");
+                    exchange.sendResponseHeaders(200, arquivo.length);
+
+                    try (OutputStream os = exchange.getResponseBody()) {
+                        os.write(arquivo);
+                    }
+
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    exchange.sendResponseHeaders(500, -1);
+                }
+            } else {
+                exchange.sendResponseHeaders(405, -1);
+            }
+        });
 
         server.createContext("/dashboardBruno/relatorio", exchange -> {
             exchange.getResponseHeaders().add("Access-Control-Allow-Origin", "*");
