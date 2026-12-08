@@ -11,10 +11,20 @@ public class ConexaoBanco {
     private final JdbcTemplate jdbcTemplate;
 
     public ConexaoBanco() {
+        String host = System.getenv("DB_HOST");
+        String porta = System.getenv("DB_PORT");
+        String banco = System.getenv("DB_NAME");
+        String usuario = System.getenv("DB_USER");
+        String senha = System.getenv("DB_PASSWORD");
+
         BasicDataSource fonteDadosBasica = new BasicDataSource();
-        fonteDadosBasica.setUrl("jdbc:mysql://67.202.60.21:3306/sentry");
-        fonteDadosBasica.setUsername("root");
-        fonteDadosBasica.setPassword("urubu100");
+
+        fonteDadosBasica.setUrl(
+                "jdbc:mysql://" + host + ":" + porta + "/" + banco
+        );
+
+        fonteDadosBasica.setUsername(usuario);
+        fonteDadosBasica.setPassword(senha);
 
         this.fonteDados = fonteDadosBasica;
         this.jdbcTemplate = new JdbcTemplate(fonteDados);
